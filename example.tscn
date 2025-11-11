@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3 uid="uid://ci3wtqhrjp26n"]
+
+[ext_resource type="Script" uid="uid://1peeqvc4tfac" path="res://addons/barcode/code_39.gd" id="1_2jas5"]
+[ext_resource type="Script" uid="uid://vy0ljsmhymnn" path="res://addons/barcode/code_128_a.gd" id="2_wcwec"]
+[ext_resource type="Script" uid="uid://ca3qlp8fdqhk" path="res://addons/barcode/code_128_b.gd" id="3_ei00m"]
+[ext_resource type="Script" uid="uid://07kwuitqmbnb" path="res://addons/barcode/code_128_c.gd" id="4_ugfer"]
+
+[sub_resource type="Gradient" id="Gradient_rujmf"]
+colors = PackedColorArray(1, 1, 1, 1, 0.25, 0.25, 0.25, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kkclv"]
+gradient = SubResource("Gradient_rujmf")
+fill_to = Vector2(1, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_kkclv")
+
+[node name="BarCode39" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 192.0
+offset_top = 24.0
+offset_right = 960.0
+offset_bottom = 128.0
+script = ExtResource("1_2jas5")
+barcode_text = "CODE-39"
+metadata/_custom_type_script = "uid://1peeqvc4tfac"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 148.0
+offset_right = 1088.0
+offset_bottom = 288.0
+theme_override_constants/separation = 16
+
+[node name="BarCode128A" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_wcwec")
+barcode_text = "HERE IS CODE-128A"
+metadata/_custom_type_script = "uid://vy0ljsmhymnn"
+
+[node name="BarCode128B" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_ei00m")
+barcode_text = "Code128b awa"
+space_color = Color(1, 1, 1, 0)
+metadata/_custom_type_script = "uid://ca3qlp8fdqhk"
+
+[node name="BarCode128C" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("4_ugfer")
+barcode_text = "114514"
+bar_color = Color(0.40130615, 0.9765625, 0.74466234, 1)
+space_color = Color(1, 1, 1, 0)
+human_readable_font_size = 20
+metadata/_custom_type_script = "uid://07kwuitqmbnb"
